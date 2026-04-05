@@ -10,7 +10,7 @@ realizar un calculo completo de este(valor total de tu inventario y precio total
 -buscar productos
 -eliminar producto 
 
-Storage cuenta con demasiadas excepciones de errores(pruebalo para verificar), aprovechando su creacion en el lenguaje de programacion Python, tambien tendras una estructura de datos(dict/diccionario) donde se almacenaran los productos(literalmente el inventario). Si deseas guardar el inventario en memoria sin que se borre, conectalo a un archivo Json o una BD en MySQL.
+Storage cuenta con demasiadas excepciones de errores(pruebalo para verificar). Se implemento la libreria "time" en la cual se usa la funcion "sleep" para mejorar la UX en la terminal. Aprovechando su creacion en el lenguaje de programacion Python, tambien tendras una estructura de datos(dict/diccionario) donde se almacenaran los productos(literalmente el inventario). Si deseas guardar el inventario en memoria sin que se borre, conectalo a un archivo Json o una BD en MySQL. Si miras demasiados fragmentos de codigo repetidos es por la falta de funciones que reciclen esos fragmentos(en un futuro lo voy a solucionar).
 
 Agregado en el repositorio, encontraras el archivo "STORAGE.html". Este archivo es el mismo software pero adaptado en codigo Javascript y estructurado de manera visual con HTML y CSS.
 
