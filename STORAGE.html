@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STORAGE — Inventario (Oscuro y moderno)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#0f1720;
+      --muted:#9aa7b2;
+      --accent:#66e0ff;
+      --accent-2:#9b6bff;
+      --glass: rgba(255,255,255,0.03);
+      --success:#2de19a;
+      --danger:#ff6b6b;
+      --radius:14px;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(155,107,255,0.08), transparent 8%),
+        radial-gradient(800px 400px at 90% 90%, rgba(102,224,255,0.06), transparent 8%),
+        linear-gradient(180deg, #06080a 0%, var(--bg) 100%);
+      color:#e6f0f2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .app {
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 6px 30px rgba(2,6,12,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .brand { display:flex; gap:12px; align-items:center; margin-bottom:8px; }
+    .logo {
+      width:48px; height:48px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#061017; font-size:20px;
+      box-shadow: 0 6px 18px rgba(107,58,232,0.16);
+    }
+
+    h1 { font-size:18px; margin:0; letter-spacing:0.2px; }
+    p.lead { margin:6px 0 18px; color:var(--muted); font-size:13px }
+
+    label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
+    input[type="text"], input[type="number"] {
+      width:100%; padding:10px 12px; border-radius:10px;
+      background:var(--glass); border:1px solid rgba(255,255,255,0.03);
+      color:inherit; outline:none; font-size:14px;
+    }
+
+    .btn {
+      padding:10px 12px; border-radius:10px; border:0;
+      cursor:pointer; font-weight:600; letter-spacing:0.2px;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#04121a;
+      box-shadow: 0 10px 30px rgba(75,0,130,0.12);
+    }
+    .btn-ghost {
+      background:transparent; color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .muted { color:var(--muted); font-size:13px; }
+
+    table {
+      width:100%; border-collapse:collapse; min-width:700px;
+    }
+    th, td {
+      text-align:left; padding:12px 10px;
+      border-bottom:1px dashed rgba(255,255,255,0.03);
+      font-size:14px;
+    }
+    th { color:var(--muted); font-weight:600; font-size:13px; }
+    tr:hover td { background: linear-gradient(90deg, rgba(255,255,255,0.01), transparent); }
+    .actions { display:flex; gap:8px; }
+    .icon-btn {
+      padding:6px 8px; border-radius:8px; border:0; cursor:pointer;
+      background:transparent; color:var(--muted); font-weight:700;
+      transition:transform .12s;
+    }
+    .icon-btn:hover { transform:translateY(-2px); color:var(--accent); }
+    .empty { padding:26px; text-align:center; color:var(--muted); }
+
+    .total {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-top:12px; padding:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:10px; border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .log {
+      margin-top:12px; background: linear-gradient(180deg, rgba(102,224,255,0.02), rgba(155,107,255,0.02));
+      padding:10px; border-radius:10px; font-size:13px; color:var(--muted);
+      max-height:140px; overflow:auto; border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .modal {
+      position:fixed; inset:0; display:none;
+      align-items:center; justify-content:center;
+      background:linear-gradient(180deg, rgba(2,6,12,0.6), rgba(2,6,12,0.85));
+      padding:20px;
+    }
+    .modal.open { display:flex; }
+    .modal-card {
+      width:100%; max-width:560px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03);
+    }
+
+    footer { margin-top:16px; color:var(--muted); font-size:13px; text-align:center; grid-column:1/-1; }
+    @media (max-width:1000px){ .app { grid-template-columns:1fr; } table{min-width:auto;} }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- PANEL IZQUIERDO -->
+    <div class="card">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <div>
+          <h1>STORAGE</h1>
+          <p class="lead">Inventario — Dark mode.</p>
+        </div>
+      </div>
+
+      <label for="owner">Tu nombre</label>
+      <input id="owner" type="text" placeholder="Ej: Juan" />
+
+      <hr style="margin:12px 0; border:0; border-top:1px solid rgba(255,255,255,0.05)">
+
+      <label for="name">Nombre del producto</label>
+      <input id="name" type="text" placeholder="Ej: Manzana" />
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <div style="flex:1">
+          <label for="qty">Cantidad</label>
+          <input id="qty" type="number" placeholder="Ej: 3" min="0" />
+        </div>
+        <div style="width:140px">
+          <label for="price">Precio</label>
+          <input id="price" type="number" placeholder="Ej: 1500" min="0" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button id="addBtn" class="btn btn-primary">Agregar producto</button>
+        <button id="clearBtn" class="btn btn-ghost">Limpiar</button>
+      </div>
+
+      <div class="log" id="log">Listo. Bienvenido/a.</div>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <div class="muted">Inventario</div>
+          <h2 style="margin:4px 0 0;">Productos</h2>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="search" placeholder="Buscar producto..." style="padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background:var(--glass); color:inherit;">
+          <button id="calcTotal" class="btn btn-ghost">Calcular total</button>
+          <button id="exportBtn" class="btn btn-ghost">Exportar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Nombre</th><th>Cantidad</th><th>Precio</th><th>Valor total</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="6" class="empty">No hay productos — agrega el primero.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total">
+        <div class="muted">Total del inventario</div>
+        <div id="grandTotal" style="font-weight:800; font-size:16px;">$0</div>
+      </div>
+      <footer><small>Versión web de STORAGE · Diseño oscuro y moderno</small></footer>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <h3>Editar producto</h3>
+      <label>Nombre</label>
+      <input id="edit-name" type="text">
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <div style="flex:1">
+          <label>Cantidad</label>
+          <input id="edit-qty" type="number" min="0">
+        </div>
+        <div style="width:140px">
+          <label>Precio</label>
+          <input id="edit-price" type="number" min="0">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button id="modal-cancel" class="btn btn-ghost">Cancelar</button>
+        <button id="modal-save" class="btn btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const formatCurrency = n => n?.toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0})||'$0';
+    const LS_KEY='storage_inventory_v1', OWNER_KEY='storage_owner_v1';
+    let inventario={}, editingKey=null;
+
+    const owner=$('owner'), nameI=$('name'), qty=$('qty'), price=$('price');
+    const add=$('addBtn'), clear=$('clearBtn'), logE=$('log'), tbody=$('tbody');
+    const search=$('search'), totalE=$('grandTotal'), calc=$('calcTotal'), exp=$('exportBtn');
+    const modal=$('modal'), eName=$('edit-name'), eQty=$('edit-qty'), ePrice=$('edit-price'), mCancel=$('modal-cancel'), mSave=$('modal-save');
+
+    function load(){inventario=JSON.parse(localStorage.getItem(LS_KEY)||'{}');owner.value=localStorage.getItem(OWNER_KEY)||'';}
+    function save(){localStorage.setItem(LS_KEY,JSON.stringify(inventario));}
+    function saveOwner(){localStorage.setItem(OWNER_KEY,owner.value.trim());}
+    function log(m,t='muted'){const d=document.createElement('div');d.textContent=m;d.style.color=t==='error'?'var(--danger)':t==='success'?'var(--success)':'var(--muted)';logE.prepend(d);}
+    const vNom=n=>!n.trim()?{ok:false,msg:'El nombre no puede estar vacío.'}:/^\d+$/.test(n)?{ok:false,msg:'No se permiten solo dígitos.'}:{ok:true};
+    const vCant=c=>!Number.isInteger(c)?{ok:false,msg:'Debe ser entero.'}:c<=0?{ok:false,msg:'Debe ser >0.'}:{ok:true};
+    const vPrec=p=>!Number.isInteger(p)?{ok:false,msg:'Debe ser entero.'}:p<0?{ok:false,msg:'No puede ser negativo.'}:{ok:true};
+
+    function render(f=''){tbody.innerHTML='';const keys=Object.keys(inventario).filter(k=>k.includes(f.toLowerCase()));if(!keys.length){tbody.innerHTML='<tr><td colspan="6" class="empty">No hay productos — agrega el primero.</td></tr>';totalE.textContent=formatCurrency(0);return;}
+      let i=0,gt=0;for(const k of keys){i++;const it=inventario[k],tot=it.precio*it.cantidad;gt+=tot;const tr=document.createElement('tr');tr.innerHTML=`
+        <td>${i}</td><td>${k.charAt(0).toUpperCase()+k.slice(1)}</td>
+        <td>${it.cantidad}</td><td>${formatCurrency(it.precio)}</td><td>${formatCurrency(tot)}</td>
+        <td class="actions"><button class="icon-btn" data-a="edit" data-k="${k}">✏️</button>
+        <button class="icon-btn" data-a="del" data-k="${k}">🗑️</button></td>`;tbody.append(tr);}
+      totalE.textContent=formatCurrency(gt);
+      tbody.querySelectorAll('button').forEach(b=>b.onclick=()=>b.dataset.a==='edit'?edit(b.dataset.k):del(b.dataset.k));}
+
+    function addP(){saveOwner();const n=nameI.value.trim().toLowerCase(),c=parseInt(qty.value),p=parseInt(price.value);
+      const vn=vNom(n);if(!vn.ok)return alert(vn.msg);const vc=vCant(c);if(!vc.ok)return alert(vc.msg);const vp=vPrec(p);if(!vp.ok)return alert(vp.msg);
+      if(Object.keys(inventario).length>=10&&!inventario[n])return alert('Inventario lleno.');
+      if(inventario[n])return alert('Ya existe. Usa editar.');
+      if(p===0&&!confirm('Precio=0 ¿Guardar?'))return;
+      inventario[n]={cantidad:c,precio:p};save();render(search.value);log(`Agregado: ${n} x${c}`,'success');nameI.value=qty.value=price.value='';}
+
+    function edit(k){editingKey=k;const i=inventario[k];eName.value=k;eQty.value=i.cantidad;ePrice.value=i.precio;modal.classList.add('open');}
+    function close(){modal.classList.remove('open');}
+    function saveE(){const n=eName.value.trim().toLowerCase(),c=parseInt(eQty.value),p=parseInt(ePrice.value);
+      const vn=vNom(n);if(!vn.ok)return alert(vn.msg);const vc=vCant(c);if(!vc.ok)return alert(vc.msg);const vp=vPrec(p);if(!vp.ok)return alert(vp.msg);
+      if(p===0&&!confirm('Precio=0 ¿Guardar?'))return;if(n!==editingKey&&inventario[n])return alert('Ya existe otro con ese nombre.');
+      if(n!==editingKey)delete inventario[editingKey];inventario[n]={cantidad:c,precio:p};save();render(search.value);close();log(`Modificado: ${n}`,'success');}
+
+    function del(k){if(!confirm(`¿Eliminar "${k}"?`))return;delete inventario[k];save();render(search.value);log(`Eliminado: ${k}`,'error');}
+    function total(){const t=Object.values(inventario).reduce((a,b)=>a+b.cantidad*b.precio,0);alert('Total: '+formatCurrency(t));totalE.textContent=formatCurrency(t);}
+    function expor(){const d={owner:owner.value.trim(),inventory:inventario,date:new Date().toISOString()};const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='storage_export.json';a.click();}
+
+    add.onclick=addP;clear.onclick=()=>nameI.value=qty.value=price.value='';calc.onclick=total;exp.onclick=expor;search.oninput=e=>render(e.target.value);
+    mCancel.onclick=close;mSave.onclick=saveE;owner.onchange=saveOwner;modal.onclick=e=>{if(e.target===modal)close();};document.onkeydown=e=>{if(e.key==='Escape')close();};
+
+    load();render();log('Aplicación cargada.');
+  </script>
+</body>
+</html>
